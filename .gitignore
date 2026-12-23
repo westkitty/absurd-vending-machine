@@ -1,0 +1,6 @@
+node_modules/
+dist/
+artifacts/raw-video/
+artifacts/demo-audio.wav
+artifacts/*.mp4
+.DS_Store
