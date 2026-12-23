@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>ODDMAT-77 — The Absurd Vending Machine</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="stage-column">
+        <div id="viewport-wrap">
+          <div id="three-container"></div>
+          <div id="alarm-vignette" aria-hidden="true"></div>
+          <div id="hud-badges">
+            <span class="brand-pill">ODDMAT-77</span>
+            <span class="hint-pill">Swipe cabinet to smack!</span>
+            <button id="btn-mute" class="icon-pill" title="Toggle Sound" aria-label="Toggle Sound">🔊 Sound</button>
+          </div>
+          <div id="toast-banner" role="status" aria-live="polite"></div>
+        </div>
+
+        <section id="prize-shelf" aria-label="Prize Shelf">
+          <div class="shelf-header">
+            <span class="shelf-title">🏆 PRIZE SHELF <small id="prize-count">(0 collected — tap any prize!)</small></span>
+            <button id="btn-restock" class="mini-btn">↻ Restock</button>
+          </div>
+          <div id="prize-tray" class="prize-tray">
+            <div class="prize-empty">Insert coins &amp; vend A1–C4 to collect absurd prizes here.</div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="control-dock" aria-label="Vending Controls">
+        <div id="led-screen" class="led-screen">
+          <div class="led-top">
+            <span id="led-credit">CR $0.00</span>
+            <span id="led-code">SEL --</span>
+          </div>
+          <div id="led-message" class="led-message">INSERT COINS • PICK A1-C4</div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-label">1. COINS</div>
+          <div class="coin-row">
+            <button id="btn-quarter" class="tactile-btn coin-btn">🪙 +$0.25</button>
+            <button id="btn-dollar" class="tactile-btn coin-btn">💵 +$1.00</button>
+            <button id="btn-return" class="tactile-btn return-btn">↩ Return</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-label">2. KEYPAD (A1–C4)</div>
+          <div class="keypad-grid">
+            <button class="key-btn row-key" data-key="A">A</button>
+            <button class="key-btn num-key" data-key="1">1</button>
+            <button class="key-btn num-key" data-key="2">2</button>
+            <button class="key-btn row-key" data-key="B">B</button>
+            <button class="key-btn num-key" data-key="3">3</button>
+            <button class="key-btn num-key" data-key="4">4</button>
+            <button class="key-btn row-key" data-key="C">C</button>
+            <button class="key-btn action-key" data-key="CLR">CLR</button>
+            <button id="btn-vend" class="key-btn vend-key" data-key="VEND">VEND</button>
+          </div>
+          <div id="slot-preview" class="slot-preview">Tap a letter (A–C) &amp; number (1–4)</div>
+        </div>
+
+        <div class="panel-section shake-section">
+          <div class="tilt-header">
+            <span class="section-label">3. JAM RESCUE &amp; TILT ALARM</span>
+            <span id="tilt-pct" class="tilt-pct">0%</span>
+          </div>
+          <div class="tilt-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tilt-meter">
+            <div id="tilt-meter-fill" class="tilt-meter-fill"></div>
+          </div>
+          <div class="shake-row">
+            <button id="btn-nudge" class="tactile-btn shake-btn nudge">👊 Nudge Left</button>
+            <button id="btn-hip" class="tactile-btn shake-btn hip">💥 Hip-Check</button>
+            <button id="btn-slam" class="tactile-btn shake-btn slam">🚨 Tilt &amp; Slam</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
